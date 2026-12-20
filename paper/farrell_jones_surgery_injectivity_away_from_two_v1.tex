@@ -1,0 +1,995 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Farrell-Jones Surgery Injectivity Proven for Every Discrete Group Away from Two},
+  pdfauthor={Dave Goel}
+}
+
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\LQ}{\mathsf L^{q,\langle-\infty\rangle}}
+\newcommand{\Or}{\operatorname{Or}}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\VC}{\mathrm{VCyc}}
+\newcommand{\asm}{\mathrm{asmb}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\im}{im}
+\newcommand{\hocol}{\operatorname*{hocolim}}
+\newcommand{\kkg}{\mathrm{KK}^G}
+\newcommand{\ca}{C^*}
+
+\title[Farrell--Jones Surgery Injectivity Away from Two]{Farrell--Jones Surgery Injectivity Proven for Every Discrete Group Away from Two}
+\author{Dave Goel}
+\subjclass[2020]{Primary 19G24, 57R67; Secondary 19K35, 46L80}
+\keywords{Farrell--Jones conjecture, $L$-theory, assembly map, split injectivity, Novikov conjecture, Banach group algebra, surgery theory}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25437534}{First version: December 20, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+For every discrete group $G$, the quadratic surgery assembly map from the family
+of virtually cyclic subgroups to the $L$-theory of $\Z G$ admits a spectrum
+retraction after inverting $2$. Assembly followed by change of scalars to
+the real Banach group algebra $\ell^1(G,\R)$ is an equivalence at this
+localization. We also prove the completed comparison over the family of
+finite subgroups for $\ell^1$ crossed products with arbitrary real or complex
+$G$-$C^*$-algebra coefficients. The proof uses Gu's integral Hermitian
+transfer; we identify the Bott multiplier, establish the clutching identity
+integrally, and keep the entire finite-subgroup diagram through real descent.
+In particular, for torsion-free groups we obtain split injectivity on periodic
+$L$-homology of $BG$, including odd torsion. The normal invariant of an
+orientation-preserving homotopy equivalence of closed connected oriented
+aspherical topological manifolds of dimension at least five has $2$-primary
+order.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC): 2026-12-20, 03:54 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25437534}{doi:10.5281/zenodo.25437534} (latest version at \href{https://doi.org/10.5281/zenodo.25437533}{doi:10.5281/zenodo.25437533}); GitHub (tag \texttt{v1}):\\ \url{https://github.com/david44hello/paper_farrell-jones-surgery-injectivity-away-from-two/tree/v1}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[3]{Polished version of paper forthcoming.}
+
+\section{The assembly summand}
+For torsion-free $G$, the classical Novikov conjecture detects rational
+classes in the surgery assembly from $BG$. An element of order three,
+for example, is already invisible in the domain of this rational test.
+For groups with torsion there is a second issue. Passing from the trivial
+subgroup to all finite subgroups can lose odd torsion. We work with the
+full Farrell--Jones domain and construct a left inverse there.
+
+Here are the main conclusions.
+\begin{itemize}[leftmargin=*]
+\item The injectivity part of the $L$-theoretic Farrell--Jones conjecture
+over $\Z$ holds away from $2$ for all discrete groups. We exhibit the
+assembly summand by completing to absolutely summable real coefficients.
+\item The comparison with this completion comes from a coefficient theorem
+over the finite subgroups. The proof retains odd torsion throughout
+Gu's reduction from Hermitian forms to finite stabilizers.
+\item For closed oriented aspherical manifolds we deduce a restriction
+on the normal invariant itself, beyond the equality of rational
+higher signatures.
+\end{itemize}
+
+Write $\LL=L[1/2]$ for projective symmetric $L$-theory with $2$ inverted
+on spectra, and $\LQ$ for quadratic $L$-theory with ultimate lower
+decoration at the same localization. We use the involution
+$g\mapsto g^{-1}$, with complex conjugation on complex scalars.
+For a family $\mathcal F$ of subgroups let $\Or_{\mathcal F}(G)$ be the
+full subcategory of the orbit category on the $G/H$ with $H\in\mathcal F$.
+All colimits of spectra are homotopy colimits. We write
+$\mathbf H^G(E_{\mathcal F}G;\mathbf E)$ for the colimit of an orbit
+spectrum $\mathbf E$ over this subcategory. This agrees with the
+equivariant homology spectrum since the fixed point spaces of the
+classifying space for the family are contractible on the family and
+empty elsewhere \cite[\S\S5--6]{DL}. The assembly is induced by the
+maps to $G/G$. In particular $\LQ_R$ denotes the group ring coefficient
+system with values $\LQ(RH)$, using transport categories as below.
+
+\begin{theorem}\label{thm:fj}
+For every discrete group $G$ and $R=\Z,\R,\C$, the composite
+\[
+ \mathbf H^G(E_{\VC}G;\LQ_R)
+ \xrightarrow{\ \alpha_{G,R}\ } \LQ(RG)
+ \longrightarrow \LL(\ell^1(G,F))
+\]
+is an equivalence, where $F=\R$ for $R=\Z,\R$ and $F=\C$ for $R=\C$.
+The last arrow uses extension of scalars and the localized comparison
+of decorations and symmetrization. Consequently $\alpha_{G,R}$ is split
+injective as a map of spectra. For torsion-free $G$ this gives in
+particular a split injection
+\[
+  BG_+\wedge\LQ(\Z)\longrightarrow \LQ(\Z G).
+\]
+\end{theorem}
+
+Let $A$ be a real or complex $G$-$C^*$-algebra, with action $\alpha$.
+The algebra $\ell^1(G,A)$ consists of absolutely summable coefficients
+with multiplication and adjoint given on terms by
+\[
+ (a[g])(b[h])=a\alpha_g(b)[gh],\qquad
+ (a[g])^*=\alpha_{g^{-1}}(a^*)[g^{-1}].
+\]
+Write $\mathcal E_A^G$ for the completed transport coefficient system
+of Section~\ref{sec:transport}. On a finite stabilizer completion adds no arrows.
+At $G/H$ the value of this system is equivalent to
+$\LL(\ell^1(H,A))$.
+\begin{theorem}\label{thm:banach}
+For every discrete group $G$ and every real or complex $G$-$C^*$-algebra
+$A$, the completed assembly
+\[
+ \asm_{G,A}\colon
+ \mathbf H^G(E_{\Fin}G;\mathcal E_A^G)
+ \longrightarrow \LL(\ell^1(G,A))
+\]
+is an equivalence. There is no separability or unit assumption.
+\end{theorem}
+\begin{corollary}\label{cor:normal}
+Let $f\colon N\to M$ be an orientation-preserving homotopy equivalence
+of closed connected oriented aspherical topological $n$-manifolds,
+$n\ge5$. Its normal invariant has $2$-primary order for the additive
+surgery group structure, equivalently in the $1$-connective quadratic
+$L$-homology of $M$.
+\end{corollary}
+
+\paragraph{Relation to prior work.}
+In his December 19, 2026 revision \cite[Theorems~1.1--1.3]{Gu}, Gu proves
+the Novikov conjecture through a rational computation of projective
+$L$-theory of $\ell^1(G,\C)$. Our analytic input is his stronger
+construction \cite[Theorem~1.4]{Gu} in that same revision, whose output
+is an integral Witt identity (replacing the transfer used in his earlier
+version). We follow his Sections~2 and~3 closely, detailing the changes
+needed for $1/2$-localization, arbitrary coefficients, and the full
+assembly source. In particular, we compute the Bott multiplier away from
+$2$ and give an integral proof (Lemma~\ref{lem:clutching}) of the class
+identity underlying \cite[Lemma~3.2]{Gu}, which is stated rationally.
+Land and Nikolaus \cite[Theorem~5.6 and Corollary~5.7]{LN} compare
+surgery with real Baum--Connes assembly away from two. Their implication
+from analytic injectivity uses a hypothesis on a $C^*$-completion.
+The intermediate $\ell^1$-algebra lets us work directly in $L$-theory.
+No injectivity of a map into the reduced completion is needed.
+Theorem~\ref{thm:fj} makes no claim of surjectivity onto the algebraic
+group ring (leaving open the possible kernel of completion on the
+algebraic target) and makes no assertion at the prime two.
+
+\section{The localization used in the proof}
+\label{sec:prelim}
+
+The next two lemmas are the away-from-two versions of
+\cite[Lemmas~2.1 and~2.2]{Gu}. We specify the localization because
+neither rational vanishing nor a calculation with a Chern character
+would suffice.
+
+For a Banach $*$-algebra $B$ over $F=\R$ or $\C$ we require a continuous
+involution, conjugate linear in the complex case. We use an additional
+scalar unit even for unital algebras, writing $B^+=B\oplus F$ with
+augmentation to $F$. For possibly nonunital algebras use
+\[
+ L(B)=\fib\big(L(B^+)\longrightarrow L(F)\big).
+\]
+For unital $B$ the product decomposition $B^+\cong B\times F$ recovers
+ordinary projective theory. This convention agrees with unitizing
+over $\Z[1/2]$ by the split pullback of unitizations
+\cite[\S2]{LNS}, \cite[Corollary~4.3]{LN}.
+For unital rings here $L_0$ is the Witt group of nonsingular Hermitian
+forms on finite projectives. We use the four-periodic theory.
+
+\begin{lemma}\label{lem:banach}
+On these Banach algebras, $\LL$ is homotopy invariant, takes extensions
+by closed ideals to fiber sequences, and inverts matrix corners. For a
+directed family of closed $*$-subalgebras $B_i$ with dense union in $B$,
+\[
+ \colim_i\LL(B_i)\simeq\LL(B).
+\]
+In particular $\LL$ preserves $c_0$ sums, with coproducts on the spectrum
+side, and $\LL(C_0(\R,B))\simeq\Omega\LL(B)$.
+\end{lemma}
+
+\begin{proof}
+The realization on continuous simplices computes $L$ by
+\cite[Proposition~3.2]{LNS}, giving homotopy invariance. For a
+surjection $B\to D$ with kernel $I$, the pullback of $B^+\to D^+$
+along $F\to D^+$ is $I^+$. The excision defect in
+\cite[Theorem~4.2]{LN} is the $C_2$-Tate construction on a single
+Eilenberg--Mac Lane spectrum. Its homotopy groups are killed by $2$,
+so the square becomes cartesian after localization.
+Taking the fibers over $F$ proves the assertion. The same argument
+applies to a pullback along any surjection \cite[Corollary~4.5]{LN}.
+Apply excision to the augmentation and to its matrix amplification.
+Morita invariance for the two unital terms then gives corner invariance
+for the ideal. For the unital terms the corner map is the usual
+equivalence on projectives with duality, given by the first diagonal
+matrix unit. The contractible cone $C_0([0,1),B)$ evaluated at zero
+gives the loop formula.
+
+We recall the continuity argument to include torsion. First work in
+unital algebras with common unit, as for $B_i^+\subset B^+$.
+A form on a projective $P$ embeds as a nonsingular summand in the
+hyperbolic form on $P\oplus P^*$ by $x\mapsto (x,bx/2)$, where $b$
+is the adjoint isomorphism of the form. Adding a hyperbolic complement
+realizes it by a self-adjoint idempotent in a constant hyperbolic
+matrix pairing. Denote its adjoint operation by $\sharp$.
+Approximate the idempotent in a stage, symmetrize and apply
+\[
+ x\longmapsto \tfrac12+(x-\tfrac12)\big(1+4(x^2-x)\big)^{-1/2}.
+\]
+The convergent binomial series gives a nearby self-adjoint idempotent
+in that stage. For close projections $p,q$ in the same pairing,
+$w=qp+(1-q)(1-p)$ intertwines them and is close to $1$. The isometry
+$w(w^\sharp w)^{-1/2}$ identifies their forms. This proves surjectivity
+in degree zero.
+
+For injectivity, an equality of Witt classes is witnessed by an
+isometry after adding hyperbolic forms. Indeed a common auxiliary
+summand in a group completion can be doubled with its negative.
+Approximate the auxiliary projectives by the same idempotent correction
+without symmetrization. Nearby idempotents are conjugate by the above
+intertwiner. With the resulting hyperbolic forms identified, approximate
+the isometry in its rectangular corner. For an approximation $v$ close
+enough, $v^\sharp v$ and $vv^\sharp$ are invertible in their corners by
+Neumann series, and $v(v^\sharp v)^{-1/2}$ is the required isometry
+there. All approximations take place in a common stage with the inherited
+matrix norms. Thus continuity holds already for integral Witt groups.
+Pass to split augmentation kernels and localize. Finite sums of compactly
+supported scalar functions times coefficients from the union are dense
+in each iterated suspension. The loop formula and periodicity give the
+result in all degrees. Finite partial sums give the assertion for $c_0$
+sums.
+\end{proof}
+
+\begin{lemma}\label{lem:kk}
+For $G$ countable discrete and $A$ a separable complex $G$-$C^*$-algebra
+the functors $A\mapsto\LL_j(\ell^1(G,A))$, $j\in\Z$, extend to
+homological functors on $\kkg$ preserving countable sums. In particular
+pointwise evaluation induces
+\[
+ \LL(\ell^1(G,C_0(\R,A)))\simeq
+ \LL(C_0(\R,\ell^1(G,A)))\simeq\Omega\LL(\ell^1(G,A)).
+\]
+\end{lemma}
+
+\begin{proof}
+Crossed products here preserve short exact sequences. Lift each nonzero
+coefficient in the quotient with norm at most twice its norm. A
+point-norm homotopy induces a point-norm homotopy by absolute
+summability. Finite partial sums of coefficient summands give a dense
+union for a $c_0$ sum. Lemma~\ref{lem:banach} applies in each case.
+
+For a nonzero separable unitary representation $\lambda$ on $V$,
+untwist the action $\operatorname{Ad}\lambda\otimes\alpha$ on
+$\mathcal K(V)\otimes A$ to $\id\otimes\alpha$ by the isometric crossed
+product isomorphism
+\[
+             a[g]\longmapsto a(\lambda_g\otimes1)[g].
+\]
+This formula respects inclusions as orthogonal summands. In the untwisted
+algebras, finite matrix corners have dense union. Thus such inclusions
+give equivalences by Lemma~\ref{lem:banach}. These are the stability
+maps of \cite[\S6]{Mey}. Additivity, split exactness, homotopy
+invariance and stability now give the extension by
+\cite[Theorem~6.6]{Mey}.
+
+For clarity, the comparison with the ordinary path cone is a comparison
+after applying $\LL$. Pointwise evaluation into continuous paths gives
+a map from the crossed product of the coefficient cone to the cone of
+the crossed product. On the evaluation quotients it is the identity,
+and the two cones are contractible. Excision gives the asserted
+suspension equivalence. For an equivariant map $A\to D$ its mapping
+cone is the pullback of $C_0([0,1),D)\to D$ along that map. Its crossed
+product is the corresponding pullback before the path comparison,
+since the coefficient relations hold at every group element. Excision
+identifies its image with the homotopy fiber. This gives exactness on
+mapping cone triangles and hence on distinguished triangles
+\cite[\S2]{MN}.
+\end{proof}
+
+\section{Hermitian transfer with odd torsion}\label{sec:transfer}
+
+\begin{proposition}\label{prop:vanish}
+Let $G$ be a finitely generated discrete group and $A$ a separable complex
+$G$-$C^*$-algebra. If $\LL(\ell^1(H,A))\simeq 0$ for every finite subgroup
+$H\le G$, then $\LL(\ell^1(G,A))\simeq 0$.
+\end{proposition}
+
+We use Gu's Hermitian transfer \cite[Theorem~1.4]{Gu}. Its factor of two
+is an equality in the integral Witt group. We first compute the precise
+Bott multiplier, then check the integral class in Gu's construction of
+the cutoffs \cite[Lemma~3.2]{Gu}, whose statement gives a rational identity.
+
+\subsection{The Bott multiplier}
+Write $\beta$ for a Hermitian line of degree one on the based sphere
+$S^2$ minus the trivial positive line. For a unital complex Banach
+$*$-algebra $B$ with continuous involution, exterior product induces
+\begin{equation}\label{eq:transfer-bott}
+  \beta\boxtimes - \ \colon\ \LL_0(B)
+   \xrightarrow{\ \cong\ } \widetilde{\LL}_0(C(S^2,B)).
+\end{equation}
+Here the tilde denotes the kernel of evaluation at the base point.
+Indeed the symmetric $L$-theory product
+\cite[Proposition~2.6]{LN}, \cite[\S2.2]{LNS} followed by pointwise
+multiplication gives a natural pairing for compact $X$
+\[
+   \LL(C(X,\C))\wedge\LL(B)\longrightarrow \LL(C(X,B)).
+\]
+By Lemma~\ref{lem:banach}, passage to the reduced summand for $X=S^2$
+identifies this pairing with the double loop of the scalar action,
+using $(\Omega^2 E)\wedge F\simeq\Omega^2(E\wedge F)$.
+In detail, the two hemisphere restriction maps onto the equator are
+surjective and yield a homotopy pullback after applying $\LL$.
+The reduced spectra of the based disks vanish, so the reduced spectrum
+of the sphere is the loop of that of the equator. Iterate from $S^0$,
+using exactness of smash product at both steps.
+
+The comparison of Land and Nikolaus on complex $C^*$-algebras
+\cite[Theorem~2.8, Lemmas~4.8--4.9 and Corollary~5.1]{LN}
+sends a projection in degree zero to its image with the positive form.
+It commutes with the hemisphere identifications after inverting two,
+so $\beta$ corresponds in $\pi_2\LL(\C)$ to $\pm 2b$, where
+$\pi_*L(\C)=\Z[b,b^{-1}]$ and $|b|=2$. The sign depends on orientation.
+This proves \eqref{eq:transfer-bott} since $\pm 2b$ is a unit.
+Only scalar $C^*$-algebras were used for the comparison.
+On a product of spheres write $\rho$ for the product of the commuting
+operators that subtract the pullback of the value at the base point in
+one coordinate. Successive applications of \eqref{eq:transfer-bott}
+show that exterior multiplication by $\beta^{\boxtimes m}$ is injective
+with image the $\rho$-summand.
+
+\subsection{The integral clutching calculation}
+Put $I=\ell^1(G,A)$ and $B=I^+=I\oplus\C$ with scalar section $\iota$
+and augmentation $\epsilon$. We adjoin a unit even to a unital $I$.
+Write $[p,J]$ for the class of the form $J$ on the image of a
+self-adjoint idempotent $p$ for this pairing.
+For a nonsingular Hermitian form $q$ on a finitely generated projective
+right $B$-module, take the matrices $w_n$ of \cite[Theorem~1.4]{Gu}.
+We recall the data used below. Block indices $i$ have positions $z_i$,
+probability measures on $G$ supported on at most $m$ points, where
+$m$ is independent of $n$. The scalar self-adjoint unitary $J$ pairs
+only equal positions. With $v^\sharp=Jv^*J$ we have $w_n^\sharp=w_n$ and
+\[
+   \sup_{(w_n)_{ik}(g)\ne 0}\|z_i-gz_k\|_1\longrightarrow 0,\qquad
+   \|w_n\|\le e^{O(n)},\qquad
+   \|w_n^2-w_n\|\le e^{-\omega(n)}.
+\]
+The supremum is called propagation, with scalar entries assigned to the
+identity of $G$. We use the submultiplicative norm of \cite[(1.4)]{Gu},
+in which scalar diagonal cutoffs of modulus at most one are contractions.
+For a fixed number of copies one may use the row-sum matrix norm
+on the copies, with adjoints bounded by a fixed factor. Superexponentially small errors remain so after multiplication
+by any fixed polynomial in $e^{O(n)}$.
+For small idempotent error write
+\[
+   P(v)=\tfrac12+(v-\tfrac12)\big(1+4(v^2-v)\big)^{-1/2}
+\]
+using the convergent binomial series. The transfer gives a scalar
+projection $E_0$ with
+\begin{equation}\label{eq:transfer-input}
+   [P(w_n),J]-[E_0,J]=2[q]\quad\text{in }L_0(B)
+\end{equation}
+for large $n$ \cite[(1.7), Proposition~6.4 and the proof of Theorem~1.4]{Gu}.
+
+Let $z(j)$ be the $j$th largest mass, padded with zeros, and put
+$\Delta_j(z)=j(z(j)-z(j+1))$, $1\le j\le m$.
+Choose $S_j(z)$ to be the set of the $j$ largest atoms with fixed
+tie-breaking, using all of $G$ if $j>|G|$. The gaps sum to one and
+are translation invariant and $2j$-Lipschitz. If
+$\Delta_j(z)>2j\|z-gz'\|_1$, then $S_j(z)=gS_j(z')$ by the strict
+gap at rank $j$.
+
+Set $\delta=1/(20m)$ and $\Sigma=(S^2)^m$, with finite coordinates
+$(\xi_j,t_j)\in\R^2$ on each sphere and base point $\infty$.
+Let $Y$ consist of the points with at least one infinite coordinate
+and the finite points where all $t_j\le 6\delta$.
+
+\begin{lemma}[Integral clutching calculation]\label{lem:clutching}
+For sufficiently large $n$, there exist a self-adjoint projection $p$
+over $C(\Sigma,B)$ for a scalar pairing $J'$ on copies of the original
+module (with copies inheriting positions), scalar on $Y$, such that at
+finite points
+\begin{equation}\label{eq:transfer-support}
+   p_{ik}(g)\ne 0,\quad t_j\ge 6\delta
+       \quad\Longrightarrow\quad S_j(z_i)=gS_j(z_k),
+\end{equation}
+and whose class satisfies the integral identity
+\begin{equation}\label{eq:transfer-integral}
+   \rho[p,J']=\beta^{\boxtimes m}\boxtimes [P(w_n),J]
+     \quad\text{in }L_0(C(\Sigma,B)),
+\end{equation}
+where we choose the clutching orientation to define the degree-one line $\beta$.
+\end{lemma}
+
+\begin{proof}
+We give the verification following \cite[\S3]{Gu}.
+Choose a winding-one loop $u\colon\R\to S^1$ equal to $1$ off a compact
+set and continuous functions $\chi,\eta\colon\R\to[0,1]$ with
+\[
+   \chi|_{(-\infty,-\delta]}=1,\qquad \chi|_{[\delta,\infty)}=0,\qquad
+   \eta|_{[-2\delta,2\delta]}=1,\qquad \eta=0\ \text{for }|t|\ge3\delta .
+\]
+Start at $v=w_n$. At step $j$ and for a common parameter
+$\lambda\in[0,1]$, form diagonal matrices $D_\chi,D_\eta$ by evaluating
+the functions at $t_j-\lambda\Delta_j(z_i)$ in row $i$.
+They commute with the current pairing $J$. With $a=1+D_\chi v(u(\xi_j)-1)$
+and $r=1-a^\sharp a$, form Gu's column
+\[
+   W=\begin{pmatrix}r\\ ar/2\\ a(1+r/2)\end{pmatrix},\qquad
+   F=WW^\sharp,\qquad v'=e_3+D_\eta(F-e_3)D_\eta .
+\]
+The new pairing is $\operatorname{diag}(J,-J,J)$, used on the target
+when taking the adjoint of $W$, and $e_3$ projects onto the last copy.
+Indeed $W^\sharp W=r^2+(1-r)(1+r)=1$, so $F$ is a projection.
+The update $v'$ is self-adjoint for the new pairing, equals $e_3$ near
+infinity in this sphere and has propagation at most six times that of
+$v$, by the degree of the formula and subadditivity along products.
+
+For clarity, the homotopy needed here uses uniform norm estimates.
+All intermediate matrices have at most exponential growth since $m$ is
+fixed. On a row with $(D_\eta)_{ii}\ne 1$, the argument of $\chi$ has
+absolute value at least $2\delta$. Along each contributing product of
+at most six factors it changes by at most $12j$ times the propagation
+of $v$, less than $\delta$ for large $n$. Thus on that row one may
+replace $D_\chi$ throughout $F$ by $0$ or throughout by $1$. The same
+holds for columns. In the first case $F=e_3$. In the second,
+\[
+  1-a^\sharp a=1-aa^\sharp=-|u(\xi_j)-1|^2(v^2-v).
+\]
+Every block of $F-e_3$ is then a sum of products containing this defect, as the last
+diagonal block of $F$ is $(1-s)(1+s/2)^2$ with $s=1-aa^\sharp$.
+Applying these two replacements by diagonal row and column projections to
+\[
+  F-v'=(1-D_\eta)(F-e_3)+D_\eta(F-e_3)(1-D_\eta)
+\]
+shows inductively that $F-v'$ and $(v')^2-v'$ are superexponentially
+small. Correct only after the last step, obtaining a continuous path
+of projections. At $\lambda=1$ call the result $p$ with pairing $J'$.
+
+Before correction at $\lambda=1$, a zero entry of $D_\eta$ splits off
+the corresponding index with a scalar diagonal block, a property preserved
+by all further steps. Any remaining nonscalar entry, or scalar entry
+between distinct original indices, requires
+$|t_j-\Delta_j(z_i)|<3\delta$ at both endpoints for every $j$.
+This gives scalar values on $Y$, since some gap is at least $20\delta$
+at each index. It gives \eqref{eq:transfer-support} by the gap criterion
+once the final propagation is less than $\delta/m$. These properties
+are preserved by correction since at each point the matching conditions
+define a closed unital subalgebra. The pairing also satisfies the matching
+conditions.
+
+At $\lambda=0$, one may replace the initial $w_n$ by $P(w_n)$ through
+the straight segment. Indeed the series bounds their difference by
+$e^{-\omega(n)}$ and the cutoff estimates now use constant centers, so
+no propagation bound is needed. The corrected outputs give a homotopy,
+preserving the integral Witt class. Equivalently, sufficiently close
+orthogonal idempotents for a fixed pairing have isometric images by
+inverse square root correction of the restriction of one to the other.
+
+For exact input $v$ at each step with $\lambda=0$ there is no cutoff
+error. Put $U=1+v(u(\xi_j)-1)$. On the two closed half-planes
+$t_j\ge0$ and $t_j\le0$, respectively, the isometric frames $W$ and
+$WU^{-1}$ for $\im F$ extend over infinity by the third coordinate
+inclusion. In fact $W$ is that inclusion for $t_j\ge\delta$, and for
+$t_j\le-\delta$ it is that inclusion composed with $U$. Both formulas
+agree with the constant frame for large $|\xi_j|$.
+The transition is scalar clutching by $u$ on $\im v$ and the identity
+on its orthogonal complement. Consequently the resulting Hermitian module
+is the orthogonal sum of the line tensored with $\im v$ and the constant
+extension in this sphere of the complement. This identification works
+over the entire parameter space from the preceding steps. Subtracting
+the value at infinity gives exactly $\beta\boxtimes[v,J]$ in the Witt
+group. Iterating and reducing in all coordinates proves
+\eqref{eq:transfer-integral}.
+\end{proof}
+
+\subsection{Finite stabilizers}
+\begin{proof}[Proof of Proposition~\ref{prop:vanish}]
+Take $p$ and $J'$ from Lemma~\ref{lem:clutching}, and let $N$ be the
+final matrix size. Inside $C(\Sigma,M_N(B))$ take the closed unital
+$*$-algebra $D$ of functions scalar on $Y$ and satisfying
+\eqref{eq:transfer-support} at all finite points. Here scalar means
+with entries in $\iota\C$. The involution on the algebra is ordinary
+conjugate transpose. Both $p$ and $J'$ belong to $D$. Augmentation
+splits $D$ over its scalar subalgebra with kernel
+$D_I=D\cap C(\Sigma,M_N(I))$.
+
+We claim $\LL(D_I)\simeq0$. Present each sphere as a square with
+boundary collapsed, by compactifying both real coordinates to closed
+intervals and identifying the boundary to one point. Subdivision at
+$t_j=6\delta$ gives a finite product cell structure with $Y$ a subcomplex.
+On an open cell outside $Y$ the active ranks $j$ with $t_j\ge6\delta$
+form a fixed nonempty set. Label each index by the tuple of its $S_j(z_i)$
+at those ranks. Tuples in different $G$-orbits have zero entries between
+them. In one orbit write the tuples as $s_i T$ with $s_i\in G$ and put
+$H=\operatorname{Stab}_G(T)$. This is finite since a translate of any
+one element of a nonempty finite set in $T$ determines the translating
+group element. The allowed supports are precisely $s_i Hs_k^{-1}$.
+Entrywise translation $a_{ik}\mapsto [s_i]^{-1}a_{ik}[s_k]$ by crossed
+product multipliers identifies this block as a Banach $*$-algebra with
+a matrix algebra over $\ell^1(H,A)$. Thus the allowed value algebra on
+each such cell has vanishing $\LL$.
+
+Restriction to successive skeleta is surjective. Boundary values lie in
+the cell's allowed algebra since a face can only add matching conditions
+or require zero. On each characteristic disk extend the boundary function
+radially, multiplying by the radius. Use zero for cells in $Y$. The
+kernel at each stage is a finite sum of functions vanishing at infinity
+on open cells with values in the respective allowed algebras. Hence
+Lemma~\ref{lem:banach} proves the claim by suspension and excision.
+
+It follows that scalar projection $\iota\epsilon$ induces the identity on
+$\LL_0(D)$. Apply this to the form with pairing $J'$ on $pD$ and extend
+to the ambient matrix algebra. Under Morita equivalence its class becomes
+$[p,J']$. Applying $\rho$ and \eqref{eq:transfer-integral}, then
+\eqref{eq:transfer-input} with $E_0$ scalar, gives
+\[
+  0=\beta^{\boxtimes m}\boxtimes(1-(\iota\epsilon)_*)[P(w_n),J]
+    =2\beta^{\boxtimes m}\boxtimes(1-(\iota\epsilon)_*)[q].
+\]
+By \eqref{eq:transfer-bott} we obtain $[q]=(\iota\epsilon)_*[q]$
+in $\LL_0(B)$. These classes span over $\Z[1/2]$, proving
+$\LL_0(I)=0$. For $r\ge0$, the coefficient algebra $C_0(\R^r,A)$
+satisfies the same finite subgroup hypothesis by Lemma~\ref{lem:kk}.
+Applying the degree-zero result to it gives $\LL_r(I)=0$ by that
+lemma. Four-periodicity gives the remaining degrees.
+\end{proof}
+
+\section{Assembly with coefficients}
+\label{sec:transport}
+
+\subsection{The transport diagram}
+For a $G$-set $S$ and unital $G$-Banach $*$-algebra $R$ over $F$
+let $\mathcal T_R^G(S)$ have objects $s\in S$ and arrows
+\[
+ \mathcal T_R^G(S)(s,t)=\ell^1(\{g\in G:gs=t\},R).
+\]
+Products and adjoints are those of the crossed product. A $G$-map
+acts on objects and keeps the arrow coefficients. This convention
+allows distinct objects to have the same image, even though a map
+on matrices obtained by identifying their indices need not preserve
+products. Use additive idempotent completion with conjugate-transpose
+duality in taking $L$-theory. Define
+\[
+ \mathcal E_A^G(S)=\fib\left(
+ \LL(\mathcal T_{A^+}^G(S))\longrightarrow
+ \LL(\mathcal T_F^G(S))\right).
+\]
+For unital $A$ this is naturally the $A$ summand under the splitting
+of $A^+$. For group rings the analogous transport construction uses
+finite arrow sums, with the group ring involution and the specified
+decoration. This is the orbit model of \cite[\S2]{DL}.
+
+Every object of $G/H$ is unitarily isomorphic to $H$. Including the
+full subcategory on $H$ and applying excision to the augmentation gives
+\begin{equation}\label{eq:orbit}
+ \mathcal E_A^G(G/H)\simeq\LL(\ell^1(H,A)).
+\end{equation}
+This identification is natural in $A$. We use the actual transport
+functors for maps between orbits. Disjoint unions of orbits go to
+coproducts since the completed additive category uses finite sums of
+objects and all complexes, structures and cobordisms use finitely many
+such objects. Thus it suffices to take the filtered colimit over
+finite unions, where the assertion is the finite product formula.
+
+\subsection{Induction from a finite subgroup}
+We give the induction step of \cite[Proposition~2.3]{Gu} at our
+localization. In particular there is no transfer divided by a
+stabilizer order.
+
+\begin{lemma}\label{lem:ind}
+Let $G$ be countable, $H\le G$ finite, and $B$ a separable complex
+$H$-$C^*$-algebra. The map $\asm_{G,\operatorname{Ind}_H^G B}$
+is an equivalence.
+\end{lemma}
+
+\begin{proof}
+Write $A=\operatorname{Ind}_H^G B$, consisting of functions $f\colon G\to B$
+with $f(uh)=h^{-1}f(u)$ and norm vanishing at infinity on $G/H$.
+The action is by left translation. Extension from $H$ by zero, with
+value at $1$ equal to the given coefficient, gives an $H$-equivariant
+map $B\to A$. Its unital extension and the inclusion on arrows give,
+for any orbit $S$ of $G$, a natural map
+\[
+ \mathcal E_B^H(\operatorname{Res}^G_H S)\longrightarrow
+ \mathcal E_A^G(S).
+\]
+
+To check it, first restrict either transport category to a finite set
+of objects. The endomorphism ring of their sum computes the theory of
+this full subcategory after additive idempotent completion. The scalar
+augmentation fiber computes the theory of the ideal with entries in
+the original coefficients by excision. Enlarging the finite set
+acts by a corner inclusion on ideals. This follows by viewing the
+old sum as a summand of the new one. To check the unit convention,
+let $f$ be a corner inclusion between unital algebras and set $e=f(1)$.
+In product coordinates the map of extra unitizations sends
+$(x,t)$ to $(f(x)+t(1-e),t)$. The complementary term factors through
+the scalar quotient, leaving the ordinary corner functor on the
+augmentation fiber. This is compatible with the corresponding square
+of scalar quotients. The coefficient map on the ideals is extension
+by zero. No equivalence is asserted for arbitrary enlargements, which
+may introduce new components.
+
+On the $G$ side, resolve the value of each coefficient at the target
+of an arrow into its coset coordinates. The resulting indices are
+$(s,uH)$, and an arrow $g$ goes to $(gs,guH)$. A finite collection
+of these indices gives a closed subalgebra by allowing just arrows
+whose two expanded endpoints are in the collection. There are at most
+$|H|$ arrows per pair of expanded indices. For fixed original objects
+the union is dense: first approximate in the $\ell^1$ norm by retaining
+finitely many $g$, then truncate each coefficient in the $c_0$ norm
+over the cosets, retaining both endpoints of the resulting arrows.
+Lemma~\ref{lem:banach} and passage over the original finite sets
+therefore compute the right hand side by these finite algebras.
+
+After passage over the original finite object sets we may use all
+finite $P\subset S\times G/H$. The inclusion on ideals picks out the
+indices $(s,H)$. Require that in every component met by $P$ at least
+one such index belongs to $P$. This is a cofinal enlargement: given
+$(s,uH)$ we can add $(u^{-1}s,H)$, enlarging the original object set
+if needed. The functor $P\mapsto\{s:(s,H)\in P\}$ is also final for
+the source colimit. Families containing any prescribed finite list of
+these indices are nonempty and directed by union.
+
+In each component choose a base $(s_0,H)$ and arrows $g_i$ from it to
+the indices $i$ of that component in $P$. An arrow $g$ from $k$ to $i$
+with target coefficient $a$ becomes the $(i,k)$ entry
+\[
+        a(g_i)[g_i^{-1}gg_k]\quad\text{over}\quad
+        \ell^1(\operatorname{Stab}_H(s_0),B).
+\]
+The equivariance $a(g_i h)=h^{-1}a(g_i)$ gives the crossed product
+multiplication and adjoint. Values at $g_i$ determine the corresponding
+coset coordinates freely, and there are only finitely many entries and
+arrows, so this is a Banach $*$-algebra isomorphism onto a matrix
+block. It requires no unit in $B$. The source selects a nonempty
+matrix corner in every block. Lemma~\ref{lem:banach} proves the
+equivalence there. Taking colimits gives the assertion on $S$,
+including $G/G$. The choices of arrows test these maps at finite
+stages and do not enter the natural map of diagrams.
+
+On finite-stabilizer orbits the left diagram is the left Kan extension
+along $T\mapsto G\times_H T$ from $\Or(H)$. Indeed, by adjunction the
+indexing category at $S$ consists of maps of $H$-orbits to
+$\operatorname{Res}^G_H S$. Each component has the inclusion of its
+image orbit as terminal object. The coproduct formula identifies
+the resulting colimit with the displayed left side. Its colimit over
+$\Or_{\Fin}(G)$ is thus the colimit over $\Or(H)$, whose terminal
+object is $H/H$. The comparison at $G/G$ now proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:countable}
+Theorem~\ref{thm:banach} holds for countable discrete $G$ and
+separable complex $A$.
+\end{proposition}
+
+\begin{proof}
+Put $D(A)=\operatorname{cofib}(\asm_{G,A})$. We apply the argument of
+\cite[\S2.2]{Gu} to the coefficient $A$ itself. On each orbit, including
+the terminal one, \eqref{eq:orbit} gives homotopy invariance, stability,
+exactness and countable-sum preservation as in Lemma~\ref{lem:kk},
+using the restricted action. These properties are tested objectwise
+on the diagrams: for example, for homotopy invariance the constant-path
+inclusion induces an equivalence at every orbit, so the two evaluations
+give the same map after passage to colimits. For a mapping cone apply the whole diagram
+to the pullback of the path cone along the given homomorphism.
+The resulting square is homotopy cartesian at every orbit by
+Lemma~\ref{lem:kk}, and the path cone term vanishes at every orbit.
+Colimits and cofibers in spectra preserve these pullbacks. Thus $D$
+takes the mapping cone to the required fiber, without a choice of
+nullhomotopies on individual orbits. Thus $\pi_j D$ also extends by \cite[Theorem~6.6]{Mey}
+to a homological functor on $\kkg$ preserving countable sums.
+In particular, the class on which $D$ vanishes is localizing.
+
+By \cite[Proposition~4.6 and Theorem~4.7]{MN} there is a triangle
+\[
+ \Sigma N\longrightarrow P\longrightarrow A\longrightarrow N
+\]
+with $P$ in the localizing subcategory generated by compact inductions
+and $N$ zero in $\mathrm{KK}^H$ on restriction to each finite subgroup
+$H$. Compact subgroups here are finite. Lemma~\ref{lem:ind} gives
+$D(P)=0$. For $N$, Lemma~\ref{lem:kk} at each $H$ makes every term in
+the finite-family source zero. Its target also vanishes: apply
+Proposition~\ref{prop:vanish} to each finitely generated subgroup with
+the restricted algebra, then use the dense union of their crossed
+products and Lemma~\ref{lem:banach}. Thus $D(N)=0$. Exactness yields
+$D(A)=0$ as required.
+\end{proof}
+
+\section{Change of coefficients and surgery assembly}
+\label{sec:descent}
+
+\subsection{Arbitrary groups and coefficient algebras}
+
+\begin{proof}[Proof of Theorem~\ref{thm:banach} for complex coefficients]
+Let $G$ be discrete and $A$ a complex $G$-$C^*$-algebra. Order the pairs
+$(K,B)$ consisting of a countable subgroup $K\leq G$ and a separable
+$K$-invariant $C^*$-subalgebra $B\subseteq A$ by inclusion in both entries.
+These pairs form a filtered system. Indeed, one can prescribe countably many
+elements of $G$ and $A$, generate a countable subgroup, and take the
+$C^*$-algebra generated by the translates of the prescribed coefficients.
+
+The map of orbit categories sends $K/H$ to $G/H$ and uses the same coset
+representatives on morphisms. On transport categories it sends $kH$ to
+$kH$ and extends arrows by zero, using the inclusion of coefficients.
+These functors commute with the orbit maps and the scalar augmentations.
+At the target we use $K/K\to G/G$ with the same inclusion on arrows.
+Collapsing before or after inclusion gives the same functor, so we have
+maps of assembly arrows.
+
+On targets, $\ell^1(G,A)$ is the \emph{algebraic} filtered union of
+$\ell^1(K,B)$. Each element has countable support, and its coefficients
+can be put in a single such $B$. Projective $L$-theory commutes with
+filtered unions. Indeed the idempotents, finite Poincar\'e complexes and
+cobordisms, including the matrices witnessing their defining relations
+and equivalences, use only finitely many ring elements. This gives the
+assertion on all homotopy groups. Taking the fiber of the scalar
+augmentation and inverting $2$ also commute with filtered colimits.
+
+On sources use the simplicial replacement for the homotopy colimit over
+$\Or_{\Fin}(G)$. In each degree every string of orbit maps is already
+defined over a countable subgroup, by including the finitely many finite
+stabilizers and representatives for all the arrows. Equalities of
+representatives modulo a stabilizer are preserved and reflected by these
+inclusions. For a fixed string starting at $G/H$, the term at a stage
+containing it is $\mathcal E_B^K(K/H)$. The full subcategory on the
+identity coset gives an equivalence, since every object is unitarily
+isomorphic to that coset. These inclusions of one-object categories are
+compatible with enlarging $(K,B)$ at this string. The endomorphism rings
+on the coefficient and scalar sides are $\ell^1(H,B^+)$ and $\C H$,
+whose filtered unions are $\ell^1(H,A^+)$ and $\C H$, respectively.
+This proves the comparison degreewise. The face maps use the full
+transport functors throughout, so no choice of coset isomorphisms is
+required to respect the faces.
+
+Realization commutes with colimits. Consequently $\asm_{G,A}$ is the
+filtered colimit of the equivalences of Proposition~\ref{prop:countable}.
+\end{proof}
+
+\subsection{Realification}
+
+\begin{proof}[Proof of Theorem~\ref{thm:banach} for real coefficients]
+We apply the matrix argument of \cite[Proposition~5.3]{LN} to the entire
+transport diagram.
+Let $A$ be real and set $A_{\C}=A\otimes_{\R}\C$. Complexification $c$
+acts by the coefficient inclusion. In the reverse direction send each
+object of the complex transport category to two orthogonal copies of the
+same object in the real additive category. On an arrow use
+\[
+ r(a+ib)=\begin{pmatrix}a&-b\\ b&a\end{pmatrix}.
+\]
+The real and imaginary parts belong to the real completed morphism space
+since they are obtained coefficientwise using the isometric conjugation of
+$A_{\C}^+$. The action commutes with conjugation. Hence convolution gives
+matrix composition and the involution gives the transpose with the
+entrywise involution. Applying the functor to idempotents and using the
+canonical permutation of summands extends it to a duality-preserving
+functor on the additive idempotent completions.
+It commutes with orbit maps, including collapse to the terminal orbit,
+and with augmentation to the ground field.
+
+On the real category $rc$ is naturally the orthogonal double of the
+identity. Orthogonal sum induces addition of maps of $L$-spectra.
+The doubling is compatible with augmentation and collapse, so it
+induces multiplication by $2$ on both sides of assembly, including on
+the augmentation fibers. Writing $r_s$ for realification
+on the source and $c_t$ for complexification on the target, a two-sided
+inverse to $\asm_{G,A}$ is
+\[
+ \tfrac12\, r_s\,\asm_{G,A_{\C}}^{-1} c_t .
+\]
+\end{proof}
+
+\subsection{The integral group ring}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fj}]
+For $R=\Z,\R,\C$ put $F=\R,\R,\C$, respectively. Write
+$D_{\mathcal F}(G,R)$ for the homotopy colimit of the algebraic
+$\LQ$-diagram on $\Or_{\mathcal F}(G)$, and $D^1(G,F)$ for the source of
+$\asm_{G,F}$ with the trivial action. Consider the diagram
+\[
+\begin{array}{ccccc}
+D_{\VC}(G,R)&\xleftarrow{\ u\ }&D_{\Fin}(G,R)&
+     \xrightarrow{\ v\ }&D^1(G,F)\\
+\big\downarrow{\scriptstyle\alpha_{G,R}}&&&&
+     \big\downarrow{\scriptstyle\asm_{G,F}}\\
+\LQ(RG)&&\xrightarrow{\hspace{8mm}j\hspace{8mm}}&&\LL(\ell^1(G,F)).
+\end{array}
+\]
+Here $j$ changes coefficients to $F$, passes to projective symmetric
+theory and completes. For the decoration change use the inverse of the
+natural localized equivalence from projective to ultimate quadratic theory.
+Every arrow in this comparison is a natural transformation of functors
+over the entire orbit category $\Or(G)$, including the terminal orbit
+$G/G$: on each $G$-set $S$, the natural localized equivalence from
+projective to ultimate quadratic $L$-theory of the algebraic transport
+category is followed by extension of scalars to $F$, symmetrization,
+and completion into $\mathcal E_F^G(S)$. (For the unital coefficient $F$,
+splitting the extra unitization as $F\times F$ identifies the
+augmentation fiber with the ordinary coefficient summand.) Taking
+homotopy colimits over $\Or_{\Fin}(G)$ defines $v$, and naturality with
+respect to collapse onto $G/G$ gives $j\alpha_{G,R}u=\asm_{G,F}v$ in the
+homotopy category.
+
+Both horizontal maps in the top row are equivalences.
+For $u$ this is the relative assembly theorem after inverting $2$
+\cite[\S2.3.5, Proposition~2.21]{LR}, \cite[Theorem~11.2(7)]{Luck}.
+For $v$ it suffices to check each finite stabilizer $H$. The arrow
+spaces at the identity coset have finite support automatically. The
+decoration changes are equivalences after inverting $2$ by the
+Rothenberg sequences \cite[Remark~1.40]{LR}, and over $F$
+symmetrization is an equivalence
+since $1/2\in F$. For $R=\Z$ the additional coefficient changes
+\[
+ \LQ(\Z H)\longrightarrow\LQ(\Q H)\longrightarrow\LQ(\R H)
+\]
+are equivalences by \cite[Propositions~22.33 and~22.34(i),(ii)]{Ran}
+and \cite[\S5, diagram~(5.1)]{LS}. These are the maps induced by
+extension of scalars, so the comparison is natural before taking
+homotopy colimits. In particular there is no division by $|H|$.
+
+The right vertical map is an equivalence by Theorem~\ref{thm:banach}.
+It follows that $j\alpha_{G,R}$ is an equivalence. The composite
+$(j\alpha_{G,R})^{-1}j$ is the asserted spectrum retraction.
+For torsion-free $G$ the finite family has just the free orbit up to
+isomorphism. Its automorphisms are right translations, and collapse of
+its transport groupoid to a point is an equivalence natural in these
+translations. The diagram is therefore equivalent to the constant
+one with value $\LQ(R)$ over $BG^{\mathrm{op}}\simeq BG$.
+The finite-family source is $BG_+\wedge\LQ(R)$, as claimed.
+\end{proof}
+
+\subsection{Normal invariants}
+
+\begin{proof}[Proof of Corollary~\ref{cor:normal}]
+Let $f\colon N\to M$ be the given degree-one homotopy equivalence.
+Write $\pi=\pi_1(M)$ and let $P$ denote the integral periodic quadratic
+surgery spectrum of $\Z$. The additive surgery normal invariant is
+\[
+ t(f)\in H_n(M;P\langle 1\rangle),
+\]
+where $P\langle 1\rangle$ is the $1$-connective cover. We use the group
+law corresponding to direct sum of quadratic complexes
+\cite[Proposition~1.1]{RanComp}. By \cite[Definition~18.1 and
+Proposition~18.3]{Ran}, its assembly is zero in the homotopy decoration.
+This uses the homotopy equivalence itself and requires no hypothesis on
+its Whitehead torsion. Passing to the ultimate decoration identifies
+the map with the composite of the connective-cover map, the map induced
+by $M\to B\pi$, and periodic assembly from the trivial family
+\cite[\S10]{HP}, \cite[\S7.3]{Luck}.
+
+The first map is injective in degree $n$. Indeed $P/P\langle 1\rangle$
+has no positive homotopy groups, so its homology on $M$ vanishes in
+degree $n+1$ by the cellular spectral sequence. Here a closed topological
+manifold has finite CW type (by West's theorem for compact absolute
+neighborhood retracts; see \cite[Remark~24.23]{Ran}) and homology above
+$n$ vanishes with all constant coefficients. Asphericity identifies $M$
+with $B\pi$ up to homotopy. The group $\pi$ is torsion-free. Otherwise,
+for some prime $p$, a covering $n$-manifold of $M$ would be a model of
+$B(\Z/p)$, whose cohomology with $\Z/p$ coefficients is nonzero in
+arbitrarily high degrees. The last map is therefore injective after
+inverting $2$ by Theorem~\ref{thm:fj}. Thus $t(f)$ maps to zero after
+localization, which means that some power of $2$ annihilates it.
+\end{proof}
+
+\section{Two tests of the hypotheses}
+
+\paragraph{Why finite isotropy matters.}
+Let $G=C_p$ for an odd prime $p$. The map from the trivial family to
+the finite family for $\LL$ with complex coefficients fails to be
+injective in degree one. Indeed $\LL_1(\C C_p)=0$, since the Fourier
+transform gives a product of $p$ copies of $\C$ with their ordinary
+involutions. But $H_1(BC_p;\LL(\C))$ contains $\Z/p$. To see this,
+filter the infinite lens space by its finite even skeleta of dimension
+at least two. Their cellular chains have one generator in each degree
+and alternating differentials $p$ in even degrees and zero in odd
+degrees. In the homological Atiyah--Hirzebruch spectral sequence the
+term $(1,0)$ is $\Z/p$. It has no outgoing higher differential.
+An incoming one would start at $(1+r,1-r)$ for $r\ge2$, where either
+the coefficient degree is odd or the homological degree is positive
+even. Both cases give zero. In total degree one the filtration-zero
+term vanishes. Naturality therefore gives the same subgroup on every
+such skeleton, and passage to the colimit proves the assertion.
+
+\paragraph{Why the completion uses $1/2$.}
+Even for $G=\Z^2$ the integral projective symmetric comparison
+\[
+ L_0(\C G)\longrightarrow L_0(\ell^1(G,\C))
+\]
+is not surjective. Compare the real reduced $C^*$-algebra example after
+\cite[Corollary~5.7]{LN}. Fourier evaluation on the two-torus sends
+a nonsingular Hermitian form to a form on a complex vector bundle.
+Take the first Chern class of the underlying bundle modulo two.
+This additive invariant vanishes on hyperbolic forms: the conjugate
+dual of a complex vector bundle has the same first Chern class.
+It therefore descends to the Witt group. Every class from $\C G$
+has invariant zero because a Laurent polynomial ring over $\C$ is
+factorial, so its invertible modules, in particular determinant lines,
+are free. Conversely, pull a Hopf line projection back along a smooth
+degree-one map from the torus to the sphere. The entries of the
+projection have absolutely summable Fourier series by smoothness,
+so its image with the standard positive form defines a class over
+$\ell^1(G,\C)$ with nonzero invariant. Integral completed assembly
+for the finite family factors through the indicated map because
+the algebraic and completed diagrams agree on finite subgroups.
+This obstruction concerns surjectivity after completion. It gives
+no obstruction to integral injectivity into the group ring.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{LNS23}
+\bibitem[DL98]{DL}
+J.~F. Davis and W.~L\"uck,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/davlue.pdf}{Spaces over a category and assembly maps in
+isomorphism conjectures in $K$- and $L$-theory},
+\emph{K-Theory} \textbf{15} (1998), 201--252.
+\bibitem[Gu26]{Gu}
+Q.~Gu, \emph{The Novikov conjecture for all groups},
+\href{https://hexagonmath.org/pdf/2612.04025v2}{Hexagon 2612.04025v2},
+December 19, 2026.
+\bibitem[HP04]{HP}
+I.~Hambleton and E.~K. Pedersen,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/idensurg.pdf}{Identifying assembly maps in $K$- and $L$-theory},
+\emph{Math. Ann.} \textbf{328} (2004), 27--57.
+\bibitem[LN18]{LN}
+M.~Land and T.~Nikolaus,
+On the relation between $K$- and $L$-theory of $C^*$-algebras,
+\emph{Math. Ann.} \textbf{371} (2018), 517--563.
+\href{https://arxiv.org/pdf/1608.02903v2}{arXiv:1608.02903v2}.
+\bibitem[LNS23]{LNS}
+M.~Land, T.~Nikolaus and M.~Schlichting,
+$L$-theory of $C^*$-algebras, \emph{Proc. Lond. Math. Soc.}
+\textbf{127} (2023), 1451--1506.
+\href{https://arxiv.org/pdf/2208.10556v2}{arXiv:2208.10556v2}.
+\bibitem[L\"uc19]{Luck}
+W.~L\"uck, \emph{Assembly maps},
+\href{https://arxiv.org/pdf/1805.00226v2}{arXiv:1805.00226v2}, 2019.
+\bibitem[LR05]{LR}
+W.~L\"uck and H.~Reich, \emph{Isomorphism conjectures in $K$- and $L$-theory},
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/ic.pdf}{March 29, 2005 manuscript}.
+Numbering refers to this version.
+\bibitem[LS26]{LS}
+W.~L\"uck and T.~Schick, \emph{Perspectives concerning the conjectures of
+Bost, Baum--Connes, Farrell--Jones, and Novikov, and the stable
+Gromov--Lawson--Rosenberg conjecture},
+\href{https://arxiv.org/pdf/2612.09636v2}{arXiv:2612.09636v2}, 2026.
+\bibitem[Mey00]{Mey}
+R.~Meyer, Equivariant Kasparov theory and generalized homomorphisms,
+\emph{K-Theory} \textbf{21} (2000), 201--228.
+\href{https://arxiv.org/pdf/math/0001094v2}{arXiv:math/0001094v2}.
+\bibitem[MN06]{MN}
+R.~Meyer and R.~Nest, The Baum--Connes conjecture via localisation
+of categories, \emph{Topology} \textbf{45} (2006), 209--259.
+\href{https://arxiv.org/pdf/math/0312292v3}{arXiv:math/0312292v3}.
+\bibitem[Ran92]{Ran}
+A.~Ranicki, \emph{Algebraic $L$-theory and topological manifolds},
+Cambridge Tracts in Mathematics \textbf{102}, Cambridge University Press, 1992.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/books/topman.pdf}{Author's copy}.
+\bibitem[Ran07]{RanComp}
+A.~Ranicki, \emph{A composition formula for manifold structures},
+\href{https://arxiv.org/pdf/math/0608705v2}{arXiv:math/0608705v2}, 2007.
+\end{thebibliography}
+
+\end{document}
