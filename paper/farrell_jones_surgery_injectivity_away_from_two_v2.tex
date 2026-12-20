@@ -68,10 +68,16 @@ In particular, for torsion-free groups we obtain split injectivity on periodic
 $L$-homology of $BG$, including odd torsion. The normal invariant of an
 orientation-preserving homotopy equivalence of closed connected oriented
 aspherical topological manifolds of dimension at least five has $2$-primary
-order.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+order. To the extent permitted by Mathlib, these results are verified in
+Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC): 2026-12-20, 03:54 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25437534}{doi:10.5281/zenodo.25437534} (latest version at \href{https://doi.org/10.5281/zenodo.25437533}{doi:10.5281/zenodo.25437533}); GitHub (tag \texttt{v1}):\\ \url{https://github.com/david44hello/paper_farrell-jones-surgery-injectivity-away-from-two/tree/v1}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_farrell-jones-surgery-injectivity-away-from-two/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-20, 03:44 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_farrell-jones-surgery-injectivity-away-from-two/tree/v1}).
+\item \textbf{2026-12-20, 03:54 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25437534}{doi:10.5281/zenodo.25437534} (latest version at \href{https://doi.org/10.5281/zenodo.25437533}{doi:10.5281/zenodo.25437533}).
+\item \textbf{2026-12-20, 11:40 UTC} --- v2 (GitHub + Zenodo / DataCite DOI): Lean~4 formalization added; registered \href{https://doi.org/10.5281/zenodo.25448794}{doi:10.5281/zenodo.25448794} and GitHub tag \texttt{v2} (\url{https://github.com/david44hello/paper_farrell-jones-surgery-injectivity-away-from-two/tree/v2}).
+\end{itemize}}
+\footnotetext[2]{To the extent permitted by Mathlib, these results are verified in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_farrell-jones-surgery-injectivity-away-from-two/tree/v2/lean}). Details: 29 declarations verify 16 unconditional core results, 11 conditional deductions (including all six parts of Theorems~1.1--1.2 and Corollary~1.3), and 2 abstract Section~6 implications. External citations (including Gu~\cite[Theorem~1.4]{Gu}, December~19, 2026 revision \texttt{2612.04025v2}, for the doubled integral Witt identity) and paper-specific analytic, transport, colimit, surgery, and concrete Section~6 inputs enter as explicit hypotheses; Lemma~3.2 (distinct from Gu's rational Lemma~3.2) is unformalized, with only the localized consequence of~(4) assumed, and no algebraic surjectivity or homeomorphism result is claimed.}
 \footnotetext[3]{Polished version of paper forthcoming.}
 
 \section{The assembly summand}

@@ -1,0 +1,63 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import FarrellJonesAwayFrom2
+
+#check @FarrellJonesAwayFrom2.fj_composite_equiv
+#print axioms FarrellJonesAwayFrom2.fj_composite_equiv
+#check @FarrellJonesAwayFrom2.fj_split_injective
+#print axioms FarrellJonesAwayFrom2.fj_split_injective
+#check @FarrellJonesAwayFrom2.fj_torsion_free_novikov
+#print axioms FarrellJonesAwayFrom2.fj_torsion_free_novikov
+#check @FarrellJonesAwayFrom2.completed_assembly_complex
+#print axioms FarrellJonesAwayFrom2.completed_assembly_complex
+#check @FarrellJonesAwayFrom2.completed_assembly_real
+#print axioms FarrellJonesAwayFrom2.completed_assembly_real
+#check @FarrellJonesAwayFrom2.normal_invariant_two_primary
+#print axioms FarrellJonesAwayFrom2.normal_invariant_two_primary
+#check @FarrellJonesAwayFrom2.banach_ltheory_properties
+#print axioms FarrellJonesAwayFrom2.banach_ltheory_properties
+#check @FarrellJonesAwayFrom2.kk_homological_extension
+#print axioms FarrellJonesAwayFrom2.kk_homological_extension
+#check @FarrellJonesAwayFrom2.vanishing_finitely_generated
+#print axioms FarrellJonesAwayFrom2.vanishing_finitely_generated
+#check @FarrellJonesAwayFrom2.induction_assembly_equiv
+#print axioms FarrellJonesAwayFrom2.induction_assembly_equiv
+#check @FarrellJonesAwayFrom2.countable_separable_assembly_equiv
+#print axioms FarrellJonesAwayFrom2.countable_separable_assembly_equiv
+#check @FarrellJonesAwayFrom2.finite_isotropy_counterexample
+#print axioms FarrellJonesAwayFrom2.finite_isotropy_counterexample
+#check @FarrellJonesAwayFrom2.integral_completion_not_surjective
+#print axioms FarrellJonesAwayFrom2.integral_completion_not_surjective
+#check @FarrellJonesAwayFrom2.projection_intertwiner_eq
+#print axioms FarrellJonesAwayFrom2.projection_intertwiner_eq
+#check @FarrellJonesAwayFrom2.gu_column_inner_product
+#print axioms FarrellJonesAwayFrom2.gu_column_inner_product
+#check @FarrellJonesAwayFrom2.gu_proj_idempotent_and_selfadjoint
+#print axioms FarrellJonesAwayFrom2.gu_proj_idempotent_and_selfadjoint
+#check @FarrellJonesAwayFrom2.gu_unitary_defect_identity
+#print axioms FarrellJonesAwayFrom2.gu_unitary_defect_identity
+#check @FarrellJonesAwayFrom2.mass_gap_sum_eq_total
+#print axioms FarrellJonesAwayFrom2.mass_gap_sum_eq_total
+#check @FarrellJonesAwayFrom2.mass_gap_pigeonhole
+#print axioms FarrellJonesAwayFrom2.mass_gap_pigeonhole
+#check @FarrellJonesAwayFrom2.strict_gap_atom_matching
+#print axioms FarrellJonesAwayFrom2.strict_gap_atom_matching
+#check @FarrellJonesAwayFrom2.finite_subset_stabilizer_finite
+#print axioms FarrellJonesAwayFrom2.finite_subset_stabilizer_finite
+#check @FarrellJonesAwayFrom2.finite_tuple_stabilizer_finite
+#print axioms FarrellJonesAwayFrom2.finite_tuple_stabilizer_finite
+#check @FarrellJonesAwayFrom2.corner_unitization_hom
+#print axioms FarrellJonesAwayFrom2.corner_unitization_hom
+#check @FarrellJonesAwayFrom2.coset_cofinal_enlargement_and_stab
+#print axioms FarrellJonesAwayFrom2.coset_cofinal_enlargement_and_stab
+#check @FarrellJonesAwayFrom2.countable_subgroups_directed
+#print axioms FarrellJonesAwayFrom2.countable_subgroups_directed
+#check @FarrellJonesAwayFrom2.realify_star_ring_hom_and_double
+#print axioms FarrellJonesAwayFrom2.realify_star_ring_hom_and_double
+#check @FarrellJonesAwayFrom2.realification_two_sided_inverse
+#print axioms FarrellJonesAwayFrom2.realification_two_sided_inverse
+#check @FarrellJonesAwayFrom2.localized_away_two_kernel_iff
+#print axioms FarrellJonesAwayFrom2.localized_away_two_kernel_iff
+#check @FarrellJonesAwayFrom2.odd_prime_two_is_unit_zmod
+#print axioms FarrellJonesAwayFrom2.odd_prime_two_is_unit_zmod

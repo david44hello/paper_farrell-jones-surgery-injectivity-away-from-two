@@ -1,0 +1,42 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "FarrellJonesAwayFrom2",
+  "definition_names": [],
+  "theorem_names": [
+    "FarrellJonesAwayFrom2.fj_composite_equiv",
+    "FarrellJonesAwayFrom2.fj_split_injective",
+    "FarrellJonesAwayFrom2.fj_torsion_free_novikov",
+    "FarrellJonesAwayFrom2.completed_assembly_complex",
+    "FarrellJonesAwayFrom2.completed_assembly_real",
+    "FarrellJonesAwayFrom2.normal_invariant_two_primary",
+    "FarrellJonesAwayFrom2.banach_ltheory_properties",
+    "FarrellJonesAwayFrom2.kk_homological_extension",
+    "FarrellJonesAwayFrom2.vanishing_finitely_generated",
+    "FarrellJonesAwayFrom2.induction_assembly_equiv",
+    "FarrellJonesAwayFrom2.countable_separable_assembly_equiv",
+    "FarrellJonesAwayFrom2.finite_isotropy_counterexample",
+    "FarrellJonesAwayFrom2.integral_completion_not_surjective",
+    "FarrellJonesAwayFrom2.projection_intertwiner_eq",
+    "FarrellJonesAwayFrom2.gu_column_inner_product",
+    "FarrellJonesAwayFrom2.gu_proj_idempotent_and_selfadjoint",
+    "FarrellJonesAwayFrom2.gu_unitary_defect_identity",
+    "FarrellJonesAwayFrom2.mass_gap_sum_eq_total",
+    "FarrellJonesAwayFrom2.mass_gap_pigeonhole",
+    "FarrellJonesAwayFrom2.strict_gap_atom_matching",
+    "FarrellJonesAwayFrom2.finite_subset_stabilizer_finite",
+    "FarrellJonesAwayFrom2.finite_tuple_stabilizer_finite",
+    "FarrellJonesAwayFrom2.corner_unitization_hom",
+    "FarrellJonesAwayFrom2.coset_cofinal_enlargement_and_stab",
+    "FarrellJonesAwayFrom2.countable_subgroups_directed",
+    "FarrellJonesAwayFrom2.realify_star_ring_hom_and_double",
+    "FarrellJonesAwayFrom2.realification_two_sided_inverse",
+    "FarrellJonesAwayFrom2.localized_away_two_kernel_iff",
+    "FarrellJonesAwayFrom2.odd_prime_two_is_unit_zmod"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
