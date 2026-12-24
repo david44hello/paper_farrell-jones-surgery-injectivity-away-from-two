@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "If you cite this manuscript or its Lean 4 formalization, please use the metadata below."
+message: "If you cite this manuscript, please use the metadata below."
 title: "Farrell-Jones Surgery Injectivity Proven for Every Discrete Group Away from Two"
 type: article
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "v2"
-date-released: "2026-12-20"
+version: "v3"
+date-released: "2026-12-24"
 doi: "10.5281/zenodo.25437533"
 repository-code: "https://github.com/david44hello/paper_farrell-jones-surgery-injectivity-away-from-two"
