@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-24 14:00:23 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `85aab3f0e69c8032bb7fd2097537d11f29c16d035ae13e1cca82469a48b77ddb`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-24 14:00:17 UTC** (signed by DigiCert, serial `0x69E1E4F56162A9C0901295320F5855DF`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-24 14:00 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981442 at 2026-12-24 14:24:01 UTC** (block hash `000000000000000000003d0a9809c2b9facc38948e1058b7b79c70b2cb7327ae`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `85aab3f0e69c8032bb7fd2097537d11f29c16d035ae13e1cca82469a48b77ddb`) at **`2026-12-24 14:00:17 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `farrell_jones_surgery_injectivity_away_from_two_v3.pdf.tsr` certifies `farrell_jones_surgery_injectivity_away_from_two_v3.pdf` (SHA-256 `d59a70519b4c25b7ddab90ce9e4472430d04ec52bd98a4a1a777176c8b580791`) at **`2026-12-24 14:00:17 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `85aab3f0e69c8032bb7fd2097537d11f29c16d035ae13e1cca82469a48b77ddb`) — **Pending Bitcoin confirmation — submitted 2026-12-24 14:00 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `farrell_jones_surgery_injectivity_away_from_two_v3.pdf.ots` certifies `farrell_jones_surgery_injectivity_away_from_two_v3.pdf` (SHA-256 `d59a70519b4c25b7ddab90ce9e4472430d04ec52bd98a4a1a777176c8b580791`) — **Pending Bitcoin confirmation — submitted 2026-12-24 14:00 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `85aab3f0e69c8032bb7fd2097537d11f29c16d035ae13e1cca82469a48b77ddb`) — **Confirmed in Bitcoin block #981442 at `2026-12-24 14:24:01 UTC`** (block `000000000000000000003d0a9809c2b9facc38948e1058b7b79c70b2cb7327ae`).
+- **OpenTimestamps (`.ots`):** `farrell_jones_surgery_injectivity_away_from_two_v3.pdf.ots` certifies `farrell_jones_surgery_injectivity_away_from_two_v3.pdf` (SHA-256 `d59a70519b4c25b7ddab90ce9e4472430d04ec52bd98a4a1a777176c8b580791`) — **Confirmed in Bitcoin block #981442 at `2026-12-24 14:24:01 UTC`** (block `000000000000000000003d0a9809c2b9facc38948e1058b7b79c70b2cb7327ae`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://zenodo.org/records/25603144
